@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>КЕЙСЕР (CASER) — Официальный Клон | Апгрейд и Открытие кейсов CS2 с виртуальным балансом</title>
+  <meta name="description" content="Полная локальная копия сайта Caser.one с возможностью открывать кейсы и крутить апгрейд на бесконечный виртуальный баланс!" />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/boykisser_avatar.svg" />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <div class="brand-logo" onclick="switchTab('cases')" title="На главную">
+        <img src="./assets/images/boykisser_logo.svg" alt="BOYKISSER CASER" />
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-link active" id="nav-cases" onclick="switchTab('cases')">
+          <svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4 8 4 8-4zm-8 6l-8-4v8l8 4 8-4v-8l-8 4z"/></svg>
+          Кейсы
+        </button>
+        <button class="nav-link" id="nav-upgrader" onclick="switchTab('upgrader')">
+          <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+          Апгрейды
+        </button>
+        <button class="nav-link" id="nav-inventory" onclick="switchTab('inventory')">
+          <svg viewBox="0 0 24 24"><path d="M19 8h-2V5c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v3H5c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-10-3h6v3H9V5zm10 15H5V10h14v10z"/></svg>
+          Инвентарь
+          <span class="nav-badge-count" id="user-inv-count">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-user-controls">
+        <!-- Virtual Balance Chip -->
+        <div class="balance-chip" onclick="openBalanceModal()" title="Нажми чтобы выдать себе баланс! ✨">
+          <div class="balance-info">
+            <span class="balance-label">Баланс</span>
+            <span class="balance-val" id="user-balance-val">50 000 ₽</span>
+          </div>
+          <button class="btn-add-balance" title="Выдать виртуальный баланс">+</button>
+        </div>
+
+        <!-- Boykisser User Profile Pill -->
+        <div class="user-profile-badge">
+          <div class="user-avatar-wrap">
+            <img src="./assets/images/boykisser_avatar.svg" alt="Boykisser" />
+          </div>
+          <span class="user-nick">Boykisser~ :3</span>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button class="btn-sound-toggle" onclick="sounds.toggleMute()" title="Вкл/Выкл звук">
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Shell (Left Sidebar + Center Content) -->
+  <div class="app-shell">
+
+    <!-- Left Sidebar: Caser.one Live Drops Stream -->
+    <aside class="live-drop-sidebar">
+      <div class="sidebar-header">
+        <div class="online-indicator">
+          <span class="online-dot"></span>
+          <span>Online 2 170</span>
+        </div>
+        <span style="font-size:10px; font-weight:800; color:var(--powder-pink)">LIVE</span>
+      </div>
+
+      <div class="sidebar-drops-scroll" id="sidebar-drops-scroll"></div>
+    </aside>
+
+    <!-- Main Workspace Content Area -->
+    <main class="app-content">
+
+      <!-- TAB 1: CASES CATALOG -->
+      <section class="tab-page active" id="page-cases">
+        <!-- Hero Banner -->
+        <div class="hero-banner-wrap">
+          <img src="./assets/images/boykisser_banner.svg" alt="Boykisser Caser Hero" />
+        </div>
+
+        <!-- Toolbar: Categories, Search & Sort -->
+        <div class="catalog-toolbar">
+          <div class="categories-scroll">
+            <button class="category-tab-btn active" data-category="all">Все кейсы ✨</button>
+            <button class="category-tab-btn" data-category="cs2-cases">Из CS2</button>
+            <button class="category-tab-btn" data-category="new">NEW 🔥</button>
+            <button class="category-tab-btn" data-category="farm">Фарм</button>
+            <button class="category-tab-btn" data-category="collections">Коллекции</button>
+            <button class="category-tab-btn" data-category="limited">Limited</button>
+            <button class="category-tab-btn" data-category="nashi-sborki">Наши сборки</button>
+            <button class="category-tab-btn" data-category="arsenal">Арсенал</button>
+            <button class="category-tab-btn" data-category="knife-case">Ножевые ★</button>
+            <button class="category-tab-btn" data-category="luxe">Люкс 💎</button>
+            <button class="category-tab-btn" data-category="bomzh-keysy">Дешевые</button>
+            <button class="category-tab-btn" data-category="premium">Премиум</button>
+          </div>
+
+          <div class="search-and-sort">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="case-search-input" placeholder="Поиск кейсов (например: Генезис, M4A1-S, Нож...)" />
+            </div>
+
+            <div class="sort-box">
+              <span style="font-size:12px; font-weight:800; color:var(--powder-pink)" id="total-cases-count">169 кейсов</span>
+              <select id="case-sort-select">
+                <option value="default">По умолчанию</option>
+                <option value="price_asc">Сначала дешевые</option>
+                <option value="price_desc">Сначала дорогие</option>
+                <option value="popular">По популярности</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cases Grid Container -->
+        <div class="cases-grid" id="cases-grid"></div>
+      </section>
+
+      <!-- TAB 2: DEDICATED CASE OPENING PAGE (Caser.one Replica) -->
+      <section class="tab-page" id="page-case-detail">
+        <div class="case-detail-wrap">
+          
+          <!-- Top Navigation Bar -->
+          <div class="case-detail-nav">
+            <button class="btn-back-catalog" onclick="switchTab('cases')">
+              <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              Назад к кейсам
+            </button>
+            <div class="case-detail-heading">
+              <div class="case-detail-cat" id="case-detail-cat">Из CS2</div>
+              <div class="case-detail-title" id="case-detail-title">Терминал «Генезис»</div>
+            </div>
+            <div style="width: 140px;"></div>
+          </div>
+
+          <!-- Case Hero Arena -->
+          <div class="case-hero-arena">
+            <!-- 3D Box Preview (Idle) -->
+            <div class="case-hero-box-wrap" id="case-hero-box-wrap">
+              <div class="case-hero-box-glow"></div>
+              <img id="case-hero-box-img" class="case-hero-box-img" src="./assets/images/boykisser_placeholder.svg" alt="Case Box" />
+            </div>
+
+            <!-- Spinning Roulette Track (Active during spin) -->
+            <div class="roulette-track-arena" id="roulette-track-arena"></div>
+
+            <!-- Case Opening Menus & Action Bar (Caser.one Controls) -->
+            <div class="case-action-menu">
+              <div class="case-modifiers-row">
+                <!-- Multi-count pills -->
+                <div class="multi-open-group">
+                  <button class="btn-multi-count active" data-count="1">1</button>
+                  <button class="btn-multi-count" data-count="2">2</button>
+                  <button class="btn-multi-count" data-count="3">3</button>
+                  <button class="btn-multi-count" data-count="4">4</button>
+                  <button class="btn-multi-count" data-count="5">5</button>
+                </div>
+
+                <!-- Fast open toggle -->
+                <button class="btn-fast-toggle" id="btn-fast-toggle" title="Быстрое открытие без долгого барабана">
+                  <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+                  Быстро
+                </button>
+
+                <!-- Free Demo Open -->
+                <button class="btn-demo-open" id="btn-demo-open" title="Тестовая прокрутка без списания баланса">
+                  🎮 Демо-открытие
+                </button>
+              </div>
+
+              <!-- Main Open CTA Button -->
+              <button class="btn-case-open-cta" id="btn-case-open-cta">
+                ОТКРЫТЬ КЕЙС
+              </button>
+            </div>
+          </div>
+
+          <!-- Case Drop Pool Grid (Содержимое кейса) -->
+          <div class="case-drop-pool-section">
+            <div class="drop-pool-header">
+              <div class="drop-pool-title">
+                <span>🎁</span> Содержимое кейса
+              </div>
+              <div class="drop-pool-filters">
+                <button class="btn-rarity-filter active" data-rarity="all">Все</button>
+                <button class="btn-rarity-filter" data-rarity="rare">★ Ножи / Перчатки</button>
+                <button class="btn-rarity-filter" data-rarity="covert">Тайное</button>
+                <button class="btn-rarity-filter" data-rarity="classified">Засекреченное</button>
+                <button class="btn-rarity-filter" data-rarity="restricted">Запрещенное</button>
+                <button class="btn-rarity-filter" data-rarity="milspec">Армейское</button>
+              </div>
+            </div>
+
+            <div class="drop-pool-grid" id="drop-pool-grid"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 3: UPGRADER -->
+      <section class="tab-page" id="page-upgrader">
+        <div class="upgrader-workspace">
+          
+          <!-- Left: Stake Panel -->
+          <div class="upgrader-panel">
+            <div class="panel-title">
+              <span>💰</span> Ваша ставка
+            </div>
+            <div id="upgrader-stake-card"></div>
+          </div>
+
+          <!-- Center: Interactive Wheel Stage -->
+          <div class="upgrader-stage">
+            <div class="upgrader-wheel-wrapper">
+              <svg class="upgrader-wheel-svg" viewBox="0 0 320 320">
+                <circle class="wheel-bg-circle" cx="160" cy="160" r="130" />
+                <circle class="wheel-track-circle" cx="160" cy="160" r="130" />
+                <circle class="wheel-sector-circle" id="upgrader-sector-path" cx="160" cy="160" r="130" />
+              </svg>
+
+              <div class="upgrader-wheel-center">
+                <div class="wheel-chance-val" id="upgrader-chance-val">50.00%</div>
+                <div class="wheel-chance-label">Шанс успеха</div>
+                <div class="wheel-mult-badge" id="upgrader-mult-val">2.00x</div>
+              </div>
+
+              <div class="upgrader-wheel-needle" id="upgrader-wheel-needle">
+                <div class="needle-indicator"></div>
+              </div>
+            </div>
+
+            <button class="btn-roll-upgrader" id="upgrader-roll-btn">
+              Апгрейд ⚡
+            </button>
+          </div>
+
+          <!-- Right: Target Skin Picker & Display -->
+          <div class="upgrader-panel">
+            <div class="panel-title">
+              <span>🎯</span> Желаемый предмет
+            </div>
+            
+            <div id="upgrader-target-card" style="margin-bottom: 16px;"></div>
+
+            <div class="upgrader-picker-toolbar">
+              <input type="text" id="upgrader-search-input" placeholder="Поиск скина (AWP, Knife, AK...)" />
+              <select id="upgrader-sort-select">
+                <option value="price_asc">Сначала доступные</option>
+                <option value="price_desc">Сначала дорогие</option>
+              </select>
+            </div>
+
+            <div class="upgrader-skins-catalog" id="upgrader-skins-catalog"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 4: USER INVENTORY -->
+      <section class="tab-page" id="page-inventory">
+        <div class="inventory-header-bar">
+          <div class="inventory-stats-group">
+            <div class="inv-stat-item">
+              <span class="inv-stat-label">Всего предметов</span>
+              <span class="inv-stat-val" id="inv-total-count">0</span>
+            </div>
+            <div class="inv-stat-item">
+              <span class="inv-stat-label">Стоимость инвентаря</span>
+              <span class="inv-stat-val" id="user-inv-val" style="color: var(--neon-gold)">0 ₽</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="inv-sell-all-btn">
+            💰 Продать все предметы
+          </button>
+        </div>
+
+        <div class="inventory-items-grid" id="inventory-items-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: Won Drops Celebration -->
+  <div class="modal-overlay" id="win-drop-modal">
+    <div class="win-modal-card">
+      <div class="win-modal-mascot">
+        <img src="./assets/images/boykisser_win.svg" alt="Boykisser Win" />
+      </div>
+      <div class="win-modal-title" id="win-modal-title">Поздравляем с дропом! ✨</div>
+      <div class="win-modal-sub">Общая стоимость: <span id="win-total-val" style="color:var(--neon-gold); font-weight:900;">0 ₽</span></div>
+
+      <div class="win-drops-grid" id="win-drops-list"></div>
+
+      <div class="win-modal-actions">
+        <button class="btn-primary" id="win-sell-all-btn">💰 Продать все</button>
+        <button class="btn-secondary" id="win-keep-btn">📥 В инвентарь</button>
+        <button class="btn-secondary" id="win-retry-btn">🔄 Крутить еще раз</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Virtual Balance Manager -->
+  <div class="modal-overlay" id="balance-modal">
+    <div class="balance-modal-card">
+      <div class="balance-modal-mascot">
+        <img src="./assets/images/boykisser_avatar.svg" alt="Boykisser" />
+      </div>
+      <div class="balance-modal-title">Выдать виртуальный баланс 🐾</div>
+      <div class="balance-modal-desc">Выбирай любую сумму, ня~ Крути без ограничений! :3</div>
+
+      <div class="modal-balance-display">
+        <div class="modal-balance-label">Текущий баланс</div>
+        <div class="modal-balance-num" id="modal-current-balance">50 000 ₽</div>
+      </div>
+
+      <div class="quick-balance-grid">
+        <button class="btn-quick-bal" onclick="addVirtualBalance(1000)">+1 000 ₽</button>
+        <button class="btn-quick-bal" onclick="addVirtualBalance(5000)">+5 000 ₽</button>
+        <button class="btn-quick-bal" onclick="addVirtualBalance(25000)">+25 000 ₽</button>
+        <button class="btn-quick-bal" onclick="addVirtualBalance(100000)">+100 000 ₽</button>
+        <button class="btn-quick-bal" onclick="addVirtualBalance(1000000)">+1 000 000 ₽</button>
+        <button class="btn-quick-bal high-roller" onclick="addVirtualBalance(10000000)">+10M ₽ ✨</button>
+      </div>
+
+      <div class="custom-bal-form">
+        <input type="number" id="custom-balance-input" placeholder="Своя сумма (руб)" min="1" />
+        <button class="btn-primary" onclick="addCustomVirtualBalance()">Выдать 💸</button>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+        <button class="btn-reset-bal" onclick="resetVirtualBalance()">Сбросить на 50 000 ₽</button>
+        <button class="btn-secondary" onclick="closeBalanceModal()">Закрыть ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Upgrader Result -->
+  <div class="modal-overlay" id="upgrade-result-modal">
+    <div class="win-modal-card" id="upgrade-result-content"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="javascript:void(0)" onclick="switchTab('cases')">Кейсы</a>
+      <a href="javascript:void(0)" onclick="switchTab('upgrader')">Апгрейды</a>
+      <a href="javascript:void(0)" onclick="switchTab('inventory')">Инвентарь</a>
+      <a href="javascript:void(0)" onclick="openBalanceModal()">Пополнить баланс</a>
+    </div>
+    <div>Caser.one Local Edition &bull; Dark Neon &amp; Boykisser Aesthetic ♥ &bull; 2 170 Онлайн &bull; Сделано для семпая~ :3</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="./js/cases_data.js"></script>
+  <script src="./js/skins_data.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/livedrop.js"></script>
+  <script src="./js/roulette.js"></script>
+  <script src="./js/upgrader.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <filter id="avatar-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2a0845" />
+      <stop offset="100%" stop-color="#12071f" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background circle with neon border -->
+  <circle cx="60" cy="60" r="56" fill="url(#bgGlow)" stroke="#ff2a85" stroke-width="2.5" filter="url(#avatar-glow)" />
+
+  <!-- Boykisser Head -->
+  <g transform="translate(14, 18)">
+    <!-- Ears -->
+    <polygon points="12,30 25,2 40,24" fill="#ffffff" stroke="#ff2a85" stroke-width="2" />
+    <polygon points="17,28 25,8 35,23" fill="#ffb6c1" />
+    <polygon points="52,24 67,2 80,30" fill="#ffffff" stroke="#ff2a85" stroke-width="2" />
+    <polygon points="57,23 67,8 75,28" fill="#ffb6c1" />
+
+    <!-- Head -->
+    <ellipse cx="46" cy="48" rx="42" ry="32" fill="#ffffff" stroke="#ff2a85" stroke-width="2.5" />
+
+    <!-- Blush -->
+    <ellipse cx="18" cy="56" rx="9" ry="5" fill="#ff2a85" opacity="0.65" filter="url(#avatar-glow)" />
+    <ellipse cx="74" cy="56" rx="9" ry="5" fill="#ff2a85" opacity="0.65" filter="url(#avatar-glow)" />
+
+    <!-- Winking Eye left, round Eye right -->
+    <path d="M 24,46 Q 31,40 38,46" fill="none" stroke="#180b24" stroke-width="3" stroke-linecap="round" />
+    <ellipse cx="64" cy="46" rx="5.5" ry="7.5" fill="#180b24" />
+    <circle cx="66" cy="43" r="2.5" fill="#ffffff" />
+    <circle cx="62" cy="48" r="1.2" fill="#ffffff" />
+
+    <!-- Cat nose & mouth :3 -->
+    <path d="M 44,53 L 48,53 L 46,55 Z" fill="#ff2a85" />
+    <path d="M 38,57 Q 42,62 46,58 Q 50,62 54,57" fill="none" stroke="#ff2a85" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Whiskers -->
+    <path d="M 12,50 L 0,48 M 12,55 L 1,57" stroke="#ff2a85" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M 80,50 L 92,48 M 80,55 L 91,57" stroke="#ff2a85" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- Floating Neon Hearts -->
+    <path d="M 10,18 C 10,12 3,12 3,18 C 3,24 10,29 10,29 C 10,29 17,24 17,18 C 17,12 10,12 10,18 Z" fill="#ff2a85" filter="url(#avatar-glow)" />
+    <path d="M 82,12 C 82,8 76,8 76,12 C 76,16 82,20 82,20 C 82,20 88,16 88,12 C 88,8 82,8 82,12 Z" fill="#bd93f9" filter="url(#avatar-glow)" />
+  </g>
+</svg>
