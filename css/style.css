@@ -231,10 +231,13 @@ body.modal-locked {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   padding: 4px 10px;
   border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  color: inherit;
+  cursor: pointer;
 }
 .user-avatar-wrap {
   width: 32px;
@@ -252,6 +255,8 @@ body.modal-locked {
   font-size: 12px;
   font-weight: 700;
   color: var(--text-sub);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .btn-sound-toggle {
@@ -1108,11 +1113,13 @@ body.modal-locked {
   padding: 20px;
   opacity: 0;
   pointer-events: none;
+  visibility: hidden;
   transition: opacity 0.25s ease;
 }
 .modal-overlay.open {
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
 }
 
 .win-modal-card {
@@ -1822,6 +1829,322 @@ body.modal-locked {
   font-size: 14px;
   color: var(--powder-pink);
   margin-bottom: 20px;
+}
+
+/* Account UI */
+[hidden] {
+  display: none !important;
+}
+.account-action {
+  max-width: 150px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-md);
+  background: rgba(255, 42, 133, 0.1);
+  color: var(--text-sub);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.account-action:hover {
+  border-color: var(--neon-pink);
+  color: #ffffff;
+}
+.account-modal-overlay {
+  z-index: 1100;
+  overflow-y: auto;
+}
+.account-modal {
+  position: relative;
+  width: min(100%, 440px);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid var(--border-neon-strong);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--glow-pink-strong);
+  text-align: left;
+}
+.account-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 24px;
+  cursor: pointer;
+}
+.account-modal-avatar {
+  display: block;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+}
+.account-modal-title {
+  padding-right: 28px;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 900;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.account-modal-description {
+  margin: 8px 0 18px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.account-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.account-mode-button {
+  min-width: 0;
+  padding: 10px 8px;
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.account-mode-button.active {
+  background: rgba(255, 42, 133, 0.22);
+  border-color: var(--neon-pink);
+  color: #ffffff;
+}
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.account-form label {
+  margin-top: 6px;
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 800;
+}
+.account-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border-neon);
+  border-radius: var(--radius-md);
+  outline: none;
+  background: rgba(7, 2, 12, 0.8);
+  color: #ffffff;
+  font-size: 14px;
+}
+.account-form input:focus {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 12px rgba(255, 42, 133, 0.25);
+}
+.account-field-hint {
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.account-error {
+  padding: 10px;
+  border: 1px solid rgba(255, 71, 87, 0.55);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 71, 87, 0.1);
+  color: #ff9aa5;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.account-submit {
+  width: 100%;
+  margin-top: 8px;
+}
+.account-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.admin-modal {
+  width: min(100%, 720px);
+}
+.admin-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 12px;
+  color: var(--powder-pink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.admin-refresh-button {
+  padding: 8px 12px;
+}
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+}
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.admin-users-table th,
+.admin-users-table td {
+  min-width: 120px;
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-sub);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.admin-users-table th {
+  color: var(--powder-pink);
+  font-weight: 800;
+}
+.admin-users-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Keep long labels inside their cards and adapt the shell to narrow screens. */
+.nav-container,
+.nav-user-controls,
+.app-shell,
+.app-content,
+.case-detail-heading,
+.upgrader-panel,
+.upgrader-stage,
+.case-card,
+.pool-skin-card,
+.inv-item-card {
+  min-width: 0;
+}
+.case-detail-title,
+.target-title,
+.staked-name,
+.drop-card-user,
+.drop-card-skin,
+.drop-card-weapon {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.btn-primary,
+.btn-secondary,
+.btn-roll-upgrader,
+.btn-case-open-cta,
+.btn-inv-sell,
+.btn-inv-upgrade {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 980px) {
+  .live-drop-sidebar {
+    display: none;
+  }
+  .nav-container {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .nav-user-controls {
+    margin-left: auto;
+    gap: 8px;
+  }
+  .app-content {
+    padding: 20px 18px 60px;
+  }
+}
+@media (max-width: 620px) {
+  .nav-container {
+    padding: 8px 12px;
+  }
+  .brand-logo img {
+    height: 36px;
+  }
+  .nav-user-controls {
+    width: 100%;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .balance-chip {
+    padding-left: 9px;
+  }
+  .balance-val {
+    font-size: 13px;
+  }
+  .user-profile-badge {
+    gap: 5px;
+    padding: 4px 6px;
+    max-width: 135px;
+  }
+  .user-avatar-wrap {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+  }
+  .user-nick {
+    font-size: 10px;
+  }
+  .account-action {
+    padding: 7px;
+    font-size: 10px;
+  }
+  .nav-link {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+  .nav-link svg {
+    width: 15px;
+    height: 15px;
+  }
+  .app-content {
+    padding: 16px 12px 48px;
+  }
+  .account-modal {
+    padding: 24px 18px;
+  }
+  .win-modal-card,
+  .balance-modal-card {
+    padding: 22px 16px;
+  }
+  .win-modal-title,
+  .balance-modal-title {
+    overflow-wrap: anywhere;
+  }
+  .custom-bal-form {
+    flex-wrap: wrap;
+  }
+  .custom-bal-form input,
+  .custom-bal-form button {
+    min-width: 0;
+  }
+  .inventory-stats-group {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
 }
 
 /* Confetti */

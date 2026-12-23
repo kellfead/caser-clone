@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>КЕЙСЕР (CASER) — Официальный Клон | Апгрейд и Открытие кейсов CS2 с виртуальным балансом</title>
   <meta name="description" content="Полная локальная копия сайта Caser.one с возможностью открывать кейсы и крутить апгрейд на бесконечный виртуальный баланс!" />
   <link rel="icon" type="image/svg+xml" href="./assets/images/boykisser_avatar.svg" />
@@ -51,12 +51,14 @@
         </div>
 
         <!-- Boykisser User Profile Pill -->
-        <div class="user-profile-badge">
-          <div class="user-avatar-wrap">
+        <button class="user-profile-badge" id="auth-open-button" type="button">
+          <span class="user-avatar-wrap">
             <img src="./assets/images/boykisser_avatar.svg" alt="Boykisser" />
-          </div>
-          <span class="user-nick">Boykisser~ :3</span>
-        </div>
+          </span>
+          <span class="user-nick" id="auth-user-label">Войти / регистрация</span>
+        </button>
+        <button class="account-action" id="admin-open-button" type="button" hidden>Пользователи</button>
+        <button class="account-action" id="logout-button" type="button" hidden>Выйти</button>
 
         <!-- Sound Toggle -->
         <button class="btn-sound-toggle" onclick="sounds.toggleMute()" title="Вкл/Выкл звук">
@@ -355,6 +357,51 @@
     <div class="win-modal-card" id="upgrade-result-content"></div>
   </div>
 
+  <!-- MODAL: Registration and Login -->
+  <div class="modal-overlay account-modal-overlay" id="auth-modal" aria-hidden="true">
+    <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="account-modal-close" data-close-modal type="button" aria-label="Закрыть">×</button>
+      <img class="account-modal-avatar" src="./assets/images/boykisser_avatar.svg" alt="" />
+      <h2 class="account-modal-title" id="auth-title">Войти в аккаунт</h2>
+      <p class="account-modal-description">Аккаунт нужен, чтобы зарегистрироваться на сайте.</p>
+      <div class="account-mode-tabs">
+        <button class="account-mode-button active" data-auth-mode="login" type="button">Вход</button>
+        <button class="account-mode-button" data-auth-mode="register" type="button">Регистрация</button>
+      </div>
+      <form class="account-form" id="auth-form">
+        <label for="auth-username">Логин</label>
+        <input id="auth-username" name="username" type="text" minlength="3" maxlength="24"
+          pattern="[A-Za-z0-9_]+" autocomplete="username" required />
+        <span class="account-field-hint">3–24 символа: латинские буквы, цифры и _</span>
+        <label for="auth-password">Пароль</label>
+        <input id="auth-password" name="password" type="password" minlength="10" maxlength="256"
+          autocomplete="current-password" required />
+        <span class="account-field-hint">Не менее 10 символов</span>
+        <p class="account-error" id="auth-error" role="alert" hidden></p>
+        <button class="btn-primary account-submit" id="auth-submit" type="submit">Войти</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- MODAL: Private Admin User List -->
+  <div class="modal-overlay account-modal-overlay" id="admin-modal" aria-hidden="true">
+    <section class="account-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <button class="account-modal-close" data-close-modal type="button" aria-label="Закрыть">×</button>
+      <h2 class="account-modal-title" id="admin-title">Зарегистрированные пользователи</h2>
+      <div class="admin-list-toolbar">
+        <p id="admin-users-count" aria-live="polite">Загрузка…</p>
+        <button class="btn-secondary admin-refresh-button" id="admin-refresh-button" type="button">Обновить</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-users-table">
+          <thead><tr><th>Логин</th><th>Дата регистрации</th></tr></thead>
+          <tbody id="admin-users-rows"></tbody>
+        </table>
+      </div>
+      <p class="account-field-hint">Список виден только администратору. Пароли не сохраняются в открытом виде.</p>
+    </section>
+  </div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-links">
@@ -369,11 +416,13 @@
   <!-- Scripts -->
   <script src="./js/cases_data.js"></script>
   <script src="./js/skins_data.js"></script>
+  <script src="./js/config.js"></script>
   <script src="./js/audio.js"></script>
   <script src="./js/state.js"></script>
   <script src="./js/livedrop.js"></script>
   <script src="./js/roulette.js"></script>
   <script src="./js/upgrader.js"></script>
+  <script src="./js/auth.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>
